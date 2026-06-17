@@ -1,0 +1,44 @@
+%% Şekil 9 — Kavramsal Veri Modeli (ER)
+erDiagram
+    USERS ||--o{ PROCESSING_RESULTS : creates
+    PROCESSING_RESULTS ||--|{ THREAT_DETAILS : contains
+
+    USERS {
+        string id PK
+        string username
+        string email
+        datetime created_at
+    }
+
+    PROCESSING_RESULTS {
+        string process_id PK
+        string user_id FK
+        string original_filename
+        int original_size
+        string original_hash
+        string sanitized_filename
+        string status
+        float processing_time_seconds
+        datetime started_at
+        datetime completed_at
+    }
+
+    THREAT_DETAILS {
+        int id PK
+        string process_id FK
+        string threat_type
+        string severity
+        string description
+        string location
+        string action_taken
+    }
+
+    THREAT_REPORT {
+        string process_id PK
+        int total_threats
+        float risk_score
+        string max_severity
+        string summary
+    }
+
+    PROCESSING_RESULTS ||--|| THREAT_REPORT : has

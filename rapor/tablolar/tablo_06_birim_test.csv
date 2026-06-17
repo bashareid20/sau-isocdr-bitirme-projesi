@@ -1,0 +1,9 @@
+﻿Senaryo ID,Modül,Girdi,Beklenen,Sonuç
+UT-AUTH-01,JWT Handler,Geçerli kullanıcı,200 + token,GEÇTİ
+UT-AUTH-02,JWT Handler,Hatalı şifre,401 Unauthorized,GEÇTİ
+UT-PIPE-01,Pipeline,Temiz PDF,status=completed,GEÇTİ
+UT-PIPE-02,Pipeline,Desteklenmeyen .exe,status=failed,GEÇTİ
+UT-THREAT-01,ThreatAnalyzer,PowerShell içeren dosya,CRITICAL threat,GEÇTİ
+UT-PDF-01,PDFSanitizer,JS içeren PDF,JS kaldırıldı,GEÇTİ
+UT-DOCX-01,DOCXSanitizer,Makrolu DOCX,Makro kaldırıldı,GEÇTİ
+UT-MIME-01,file_utils,Sahte MIME,400 Bad Request,GEÇTİ

@@ -1,0 +1,7 @@
+﻿Risk,Olasılık,Etki,Önlem
+Zararlı makro içeren dosya,Orta,Yüksek,DOCX/XLSX sanitizer + karantina
+Sahte MIME ile bypass,Düşük,Yüksek,Çift MIME doğrulama
+JWT token çalınması,Orta,Orta,"Kısa expiry, HTTPS zorunlu"
+Dosya boyutu DoS,Orta,Orta,"50MB limit, rate limiting"
+Sandbox kaçışı,Düşük,Kritik,network-disabled container
+Bellek sızıntısı,Düşük,Orta,"Otomatik cleanup, volume izolasyonu"

@@ -1,0 +1,11 @@
+﻿Alan,Tip,Açıklama
+process_id,UUID (str),Benzersiz işlem kimliği
+status,ProcessingStatus,queued → completed / failed
+original_filename,str,Yüklenen dosya adı
+original_size,int,Bayt cinsinden boyut
+original_hash,str,SHA-256 özet değeri
+sanitized_filename,str?,Temizlenmiş dosya adı
+sanitized_hash,str?,Temiz dosya SHA-256
+threat_report,ThreatReport,Tehdit analiz raporu
+processing_time_seconds,float,Toplam işlem süresi
+started_at / completed_at,datetime,Zaman damgaları

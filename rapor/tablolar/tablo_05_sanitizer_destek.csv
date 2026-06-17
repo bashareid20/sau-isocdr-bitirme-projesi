@@ -1,0 +1,6 @@
+﻿Sanitizer,Uzantılar,Temizlenen Tehditler
+PDFSanitizer,.pdf,"JavaScript, auto-action, gömülü dosya"
+DOCXSanitizer,.docx,"VBA makro, OLE, ActiveX, harici link"
+XLSXSanitizer,.xlsx,"CMD/EXEC/DDE formülleri, makro"
+PPTXSanitizer,.pptx,"Makro aksiyon, gömülü script, ActiveX"
+ImageSanitizer,".png,.jpg,...","EXIF metadata, gizli payload"

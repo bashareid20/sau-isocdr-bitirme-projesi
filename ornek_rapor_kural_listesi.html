@@ -1,0 +1,311 @@
+
+<h2 class="sr-only">VoltBot Raporu — Eksiksiz Biçimlendirme ve İçerik Kural Listesi</h2>
+
+<style>
+  .wrap { font-family: var(--font-sans); color: var(--color-text-primary); padding: 1.5rem 0; }
+  .section-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--color-text-secondary); text-transform: uppercase;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding-bottom: 6px; margin: 1.8rem 0 0.9rem;
+  }
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1.25rem; margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 500;
+    color: var(--color-text-secondary); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .rule-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 14px; padding: 5px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-label { color: var(--color-text-secondary); flex: 0 0 45%; font-size: 13px; }
+  .rule-val { font-weight: 500; font-size: 13px; text-align: right; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 2px 8px; border-radius: var(--border-radius-md);
+    background: var(--color-background-info); color: var(--color-text-info);
+  }
+  .badge-warn {
+    background: var(--color-background-warning); color: var(--color-text-warning);
+  }
+  .badge-success {
+    background: var(--color-background-success); color: var(--color-text-success);
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .stat-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 0.85rem 1rem; text-align: center;
+  }
+  .stat-num { font-size: 28px; font-weight: 500; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .fig-row {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 13px; padding: 5px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .fig-row:last-child { border-bottom: none; }
+  .fig-num {
+    font-size: 11px; font-weight: 500; min-width: 56px;
+    color: var(--color-text-info); flex-shrink: 0;
+  }
+  .fig-type-badge {
+    font-size: 10px; padding: 1px 6px;
+    border-radius: var(--border-radius-md); flex-shrink: 0;
+  }
+  .tbl-row {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 13px; padding: 5px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .tbl-row:last-child { border-bottom: none; }
+  .tbl-num {
+    font-size: 11px; font-weight: 500; min-width: 52px;
+    color: var(--color-text-success); flex-shrink: 0;
+  }
+  .warn-box {
+    background: var(--color-background-warning);
+    border: 0.5px solid var(--color-border-warning);
+    border-radius: var(--border-radius-md);
+    padding: 0.65rem 1rem; font-size: 13px;
+    color: var(--color-text-warning); margin-top: 8px;
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="section-title"><i class="ti ti-report" aria-hidden="true"></i> genel belge bilgileri</div>
+  <div class="grid3">
+    <div class="stat-card">
+      <div class="stat-num">41</div>
+      <div class="stat-label">Toplam Sayfa</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">21</div>
+      <div class="stat-label">Şekil (Figür)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Tablo</div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:10px;">
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Ana Bölüm</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Kaynak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100</div>
+      <div class="stat-label">Değerlend. Puan</div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-typography" aria-hidden="true"></i> yazı tipi ve biçimlendirme kuralları</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-text-size" aria-hidden="true"></i> font ve boyut ayarları</div>
+    <div class="rule-row">
+      <span class="rule-label">Kapak — üniversite adı</span>
+      <span class="rule-val">Büyük harf, kalın (Bold)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kapak — bölüm/dönem bilgisi</span>
+      <span class="rule-val">Normal (Regular), ortalı</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Ana bölüm başlıkları (1. 2. 3. …)</span>
+      <span class="rule-val">Kalın (Bold), büyük punto, sola dayalı</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Alt başlıklar (1.1. 1.2. …)</span>
+      <span class="rule-val">Kalın (Bold), başlık büyük harfli</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Alt-alt başlıklar (1.1.1. …)</span>
+      <span class="rule-val">Kalın (Bold), normal boyut</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Gövde metni (body text)</span>
+      <span class="rule-val">Regular, iki yana yaslı (justified)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Tablo içeriği (hücre metni)</span>
+      <span class="rule-val">Regular, gövdeden küçük punto</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Tablo sütun başlıkları</span>
+      <span class="rule-val">Kalın (Bold)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Şekil / Tablo alt yazısı (caption)</span>
+      <span class="rule-val">Ortalı, gövdeden küçük punto</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kod/teknik terimler</span>
+      <span class="rule-val">Tek tırnak içinde: 'PostAPI', 'Dto'</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kritik teknik terimler</span>
+      <span class="rule-val">Çift yıldızla kalın: **JWT**, **MCP**</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Paragraf girintisi</span>
+      <span class="rule-val">Satırbaşı girintili</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Satır aralığı</span>
+      <span class="rule-val">1.5 veya çift aralık (genişletilmiş)</span>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-layout" aria-hidden="true"></i> sayfa düzeni kuralları</div>
+  <div class="card">
+    <div class="rule-row">
+      <span class="rule-label">Kağıt boyutu</span>
+      <span class="rule-val">A4</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Sayfa numaralama</span>
+      <span class="rule-val">Alt-orta, Arab rakamı (1, 2, 3…)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Ön sayfalar sayfa numarası</span>
+      <span class="rule-val">Roma rakamı veya numarasız</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kenar boşlukları</span>
+      <span class="rule-val">Standart akademik (sol/üst daha geniş)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Şekil yerleşimi</span>
+      <span class="rule-val">Ortalı, alt yazı altında</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Tablo yerleşimi</span>
+      <span class="rule-val">Ortalı, başlık üstünde (Tablo N: Ad)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Şekil numaralama</span>
+      <span class="rule-val">Şekil 1, Şekil 2 … (kesintisiz)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Tablo numaralama</span>
+      <span class="rule-val">Tablo 1, Tablo 2 … (kesintisiz)</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kaynak atıfı biçimi</span>
+      <span class="rule-val">Köşeli parantez [1], [2, 3] — metin içi</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Kaynaklar listesi biçimi</span>
+      <span class="rule-val">[N] Yazar. (Yıl). Başlık. Yayınevi.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Madde işareti</span>
+      <span class="rule-val">"-" (tire) veya "•" (nokta)</span>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-list" aria-hidden="true"></i> zorunlu bölüm sırası</div>
+  <div class="card">
+    <div class="rule-row"><span class="rule-label">1. Kapak</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">2. Önsöz</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">3. İçindekiler</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">4. Simgeler ve Kısaltmalar</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">5. Şekiller Listesi</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">6. Tablolar Listesi</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">7. Özet + Anahtar Kelimeler</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">8. Giriş (Bölüm 1)</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">9. Ana Teknik Bölümler (2–11)</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">10. Sonuçlar ve Gelecek Çalışmalar</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">11. Kaynaklar</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">12. Ek A: Özgeçmiş</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+    <div class="rule-row"><span class="rule-label">13. Değerlendirme Formu</span><span class="rule-val"><span class="badge badge-success">Zorunlu</span></span></div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-photo" aria-hidden="true"></i> 21 şeklin tam listesi</div>
+  <div class="card">
+    <div class="fig-row"><span class="fig-num">Şekil 1</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Mimari</span><span>VoltBot Sistem Mimarisi</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 2</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Topoloji</span><span>Dağıtım / Altyapı Topolojisi</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 3</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Sequence</span><span>Chat Uçtan Uca İş Akışı (Sequence)</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 4</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Use Case</span><span>VoltBot Genel Use Case Diyagramı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 5</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Class</span><span>Backend Sınıf Diyagramı ve İlişkiler</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 6</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Sequence</span><span>Kullanıcı Giriş ve Token Alma Sıralama Diyagramı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 7</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Sequence</span><span>Sürüş Başlatma İşlemi Sıralama Diyagramı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 8</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Activity</span><span>Scooter Kiralama İş Akışı (Activity Diagram)</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 9</span><span style="background:var(--color-background-success);color:var(--color-text-success);" class="fig-type-badge">ER Diyagramı</span><span>PostgreSQL ER Diyagramı (Chat Veritabanı Şeması)</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 10</span><span style="background:var(--color-background-secondary);color:var(--color-text-secondary);" class="fig-type-badge">Ekran Görüntüsü</span><span>VoltBot Backend Proje Klasör Yapısı (IDE)</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 11</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Akış Diyagramı</span><span>Gözlemlenebilirlik (Log/Metric/Trace) Akışı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 12</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">UML Class</span><span>Veri Yapıları (Entity/DTO/Frontend Types)</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 13</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">API Haritası</span><span>Chat API Uç Nokta Haritası</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 14</span><span style="background:var(--color-background-secondary);color:var(--color-text-secondary);" class="fig-type-badge">Ekran Görüntüsü</span><span>Postman UI Üzerinden API İstek Örneği</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 15</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Akış Diyagramı</span><span>JWT Kimlik Doğrulama Akışı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 16</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Akış Diyagramı</span><span>Veri Akışı ve Gizlilik Sınırları</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 17</span><span style="background:var(--color-background-secondary);color:var(--color-text-secondary);" class="fig-type-badge">Ekran Görüntüsü</span><span>Mobil Uygulama Giriş Ekranı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 18</span><span style="background:var(--color-background-secondary);color:var(--color-text-secondary);" class="fig-type-badge">Ekran Görüntüsü</span><span>Chatbot Sohbet Arayüzü ve Yapay Zeka Cevabı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 19</span><span style="background:var(--color-background-warning);color:var(--color-text-warning);" class="fig-type-badge">Durum Makinesi</span><span>Sohbet Oturumu Durum Makinesi</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 20</span><span style="background:var(--color-background-secondary);color:var(--color-text-secondary);" class="fig-type-badge">Ekran Görüntüsü</span><span>OpenAI Servis Entegrasyon Log Çıktısı</span></div>
+    <div class="fig-row"><span class="fig-num">Şekil 21</span><span style="background:var(--color-background-info);color:var(--color-text-info);" class="fig-type-badge">Gantt</span><span>Proje Zaman Çizelgesi</span></div>
+  </div>
+  <div class="grid3" style="margin-top:8px; margin-bottom:2px; text-align:center; font-size:12px; color:var(--color-text-secondary);">
+    <div>UML Diyagram: <strong>9</strong></div>
+    <div>Ekran Görüntüsü: <strong>5</strong></div>
+    <div>Akış/Mimari: <strong>7</strong></div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-table" aria-hidden="true"></i> 9 tablonun tam listesi</div>
+  <div class="card">
+    <div class="tbl-row"><span class="tbl-num">Tablo 1</span><span>Users — Kullanıcılar (Id, PhoneNumber, Email, Balance, Status, CreatedAt, LastLoginAt)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 2</span><span>Scooters — Araçlar (Id, Code, BatteryLevel, Latitude, Longitude, Model, Status)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 3</span><span>ChatMessages — Mesajlaşma (Id, SessionId, Content, Role, TokenUsage, Timestamp)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 4</span><span>Rentals — Kiralamalar (Id, UserId, ScooterId, StartTime, EndTime, TotalCost, StartLat, EndLat)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 5</span><span>Payments — Ödemeler (Id, UserId, Amount, Provider, TransactionId, Status)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 6</span><span>Birim Test Senaryoları ve Sonuçları (UT-AUTH, UT-CHAT, UT-UTIL)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 7</span><span>Entegrasyon ve MCP Araç Testleri (IT-MCP, IT-DB, IT-AI)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 8</span><span>Performans Testi Sonuçları — 100 Eşzamanlı Kullanıcı (hedef vs. ölçülen)</span></div>
+    <div class="tbl-row"><span class="tbl-num">Tablo 9</span><span>Risk Analiz Tablosu (Risk, Olasılık, Etki, Önlem Planı)</span></div>
+  </div>
+  <div class="warn-box">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+    <strong>Numaralama uyarısı:</strong> Tablolar listesinde Tablo 1 "Birim Test Senaryoları" olarak listelenmiş ancak rapor içinde Tablo 1 "Users" tablosudur. Numaralama tutarsızlığı mevcuttur.
+  </div>
+
+  <div class="section-title"><i class="ti ti-checkup-list" aria-hidden="true"></i> teknik içerik zorunlulukları (değerlendirme kriterlerine göre)</div>
+  <div class="card">
+    <div class="rule-row"><span class="rule-label">Problem tanımı</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Mimari blok diyagramlar (DFD/UML)</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Yazılım gereksinim listesi</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Kullanılan teknolojiler açıklaması</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Veritabanı / Kavramsal modeller</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Sürüm kontrol sistemi (Git) kullanımı</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Güvenlik testleri</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Performans testleri</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Zorluk derecesi ve çözüm yöntemleri</span><span class="rule-val"><span class="badge badge-success">Var ✓</span></span></div>
+    <div class="rule-row"><span class="rule-label">Raporların düzenli teslimi</span><span class="rule-val"><span class="badge badge-warn">Form boş</span></span></div>
+  </div>
+
+  <div class="section-title"><i class="ti ti-shield-lock" aria-hidden="true"></i> yazım ve referans kuralları</div>
+  <div class="card">
+    <div class="rule-row"><span class="rule-label">Dil</span><span class="rule-val">Türkçe (teknik terimler İngilizce parantez içi)</span></div>
+    <div class="rule-row"><span class="rule-label">Kısaltma ilk kullanım</span><span class="rule-val">Açık adı yazılıp kısaltma parantez içi verilir</span></div>
+    <div class="rule-row"><span class="rule-label">Kısaltmalar listesi</span><span class="rule-val">Ayrı bölümde alfabetik sıra</span></div>
+    <div class="rule-row"><span class="rule-label">Şekil/Tablo metin atıfı</span><span class="rule-val">Metinde "Şekil N" veya "Tablo N" şeklinde atıf zorunlu</span></div>
+    <div class="rule-row"><span class="rule-label">Kaynaklar numarası</span><span class="rule-val">[1]–[10], IEEE benzeri format</span></div>
+    <div class="rule-row"><span class="rule-label">Kapak bilgileri</span><span class="rule-val">Üniversite, fakülte, ders kodu, proje adı, öğrenci no, danışman, dönem</span></div>
+    <div class="rule-row"><span class="rule-label">Danışman bilgisi</span><span class="rule-val">Unvan + Ad Soyad (Prof. Dr. Ahmet ZENGİN)</span></div>
+    <div class="rule-row"><span class="rule-label">Öğrenci no formatı</span><span class="rule-val">G + 9 rakam (örn. G221210585)</span></div>
+  </div>
+
+</div>

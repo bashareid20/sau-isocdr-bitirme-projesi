@@ -1,0 +1,37 @@
+%% Şekil 12 — Veri Yapıları (Pydantic Şemalar)
+classDiagram
+    class UserRegister {
+        username: str
+        password: str
+        email: Optional
+    }
+
+    class TokenResponse {
+        access_token: str
+        token_type: bearer
+        expires_in: int
+    }
+
+    class ThreatDetail {
+        threat_type: ThreatType
+        severity: ThreatSeverity
+        description: str
+        action_taken: str
+    }
+
+    class FileUploadResponse {
+        process_id: str
+        filename: str
+        status: ProcessingStatus
+    }
+
+    class DashboardStats {
+        total_files_processed: int
+        total_threats_found: int
+        files_by_type: Dict
+        severity_distribution: Dict
+    }
+
+    FileUploadResponse --> ProcessingResult
+    ProcessingResult --> ThreatReport
+    ThreatReport --> ThreatDetail

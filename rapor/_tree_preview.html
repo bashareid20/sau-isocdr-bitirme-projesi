@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', Consolas, monospace; background:#1e1e1e; color:#ccc; display:flex; height:100vh; }
+  .sidebar { width:320px; background:#252526; border-right:1px solid #3c3c3c; padding:12px 0; }
+  .title { font-size:11px; text-transform:uppercase; color:#858585; padding:8px 20px 12px; letter-spacing:0.5px; }
+  .explorer { padding:4px 8px; }
+  .folder { color:#e8ab53; font-size:13px; padding:3px 12px; font-weight:600; }
+  .tree { white-space:pre; font-size:12px; line-height:1.45; padding:8px 16px; color:#9cdcfe; }
+  .editor { flex:1; background:#1e1e1e; padding:24px; }
+  .tab { background:#2d2d2d; display:inline-block; padding:8px 16px; font-size:13px; border-top:2px solid #007acc; }
+  .code { color:#608b4e; font-size:13px; margin-top:16px; font-family: Consolas, monospace; }
+</style></head><body>
+  <div class="sidebar">
+    <div class="title">Explorer — ISOCDR</div>
+    <div class="explorer"><div class="folder">📁 isocdr</div></div>
+    <pre class="tree">isocdr/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   ├── ai_assistant.py
+│   │   │   └── routes.py
+│   │   ├── auth/
+│   │   │   ├── __init__.py
+│   │   │   ├── jwt_handler.py
+│   │   │   └── routes.py
+│   │   ├── engine/
+│   │   │   ├── sanitizers/
+│   │   │   ├── __init__.py
+│   │   │   ├── pipeline.py
+│   │   │   └── threat_analyzer.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── schemas.py
+│   │   ├── utils/
+│   │   │   ├── __init__.py
+│   │   │   └── file_utils.py
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   └── main.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components/
+│   │   │   ├── BackgroundShell.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── History.jsx
+│   │   │   ├── IsoAI.jsx
+│   │   │   └── Upload.jsx
+│   │   ├── App.jsx
+│   │   ├── index.css</pre>
+  </div>
+  <div class="editor">
+    <div class="tab">README.md</div>
+    <pre class="code"># IsoCDR — Zero-Trust CDR Engine
+backend/ · frontend/ · docker-compose.yml · rapor/</pre>
+  </div>
+</body></html>

@@ -1,0 +1,21 @@
+%% Şekil 8 — Dosya Sanitizasyon İş Akışı (Activity)
+flowchart TD
+    A([Başla]) --> B{Dosya seçildi mi?}
+    B -->|Hayır| A
+    B -->|Evet| C{Uzantı destekleniyor mu?}
+    C -->|Hayır| D[Hata: 400]
+    C -->|Evet| E{MIME geçerli mi?}
+    E -->|Hayır| D
+    E -->|Evet| F{Boyut ≤ 50MB?}
+    F -->|Hayır| G[Hata: 413]
+    F -->|Evet| H[Karantinaya al]
+    H --> I[Tehdit analizi]
+    I --> J{Sanitizer var mı?}
+    J -->|Hayır| K[status: failed]
+    J -->|Evet| L[Sanitize & reconstruct]
+    L --> M{Risk skoru hesapla}
+    M --> N[status: completed]
+    N --> O([Temiz dosya indir])
+    D --> P([Son])
+    G --> P
+    K --> P

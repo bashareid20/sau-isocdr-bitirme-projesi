@@ -1,0 +1,6 @@
+﻿Alan,Tip,Açıklama
+threat_type,ThreatType,"macro, javascript, embedded_file, ..."
+severity,ThreatSeverity,"none, low, medium, high, critical"
+description,str,Tehdit açıklaması
+location,str?,Dosya içi konum
+action_taken,str,Varsayılan: removed

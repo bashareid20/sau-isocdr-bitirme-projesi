@@ -1,0 +1,28 @@
+%% Şekil 4 — IsoCDR Genel Use Case Diyagramı
+flowchart LR
+    subgraph Aktörler
+        U((Kullanıcı))
+        A((Yönetici))
+    end
+
+    subgraph IsoCDR Sistemi
+        UC1([Dosya Yükle])
+        UC2([Sanitizasyon İzle])
+        UC3([Temiz Dosya İndir])
+        UC4([Tehdit Raporu Görüntüle])
+        UC5([İşlem Geçmişi])
+        UC6([Dashboard İstatistikleri])
+        UC7([Kayıt Ol / Giriş Yap])
+        UC8([IsoAI Tehdit Açıklaması])
+        UC9([Dosya Temizliği])
+    end
+
+    U --> UC1
+    U --> UC2
+    U --> UC3
+    U --> UC4
+    U --> UC5
+    U --> UC7
+    U --> UC8
+    A --> UC6
+    A --> UC9

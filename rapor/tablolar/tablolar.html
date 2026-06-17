@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>IsoCDR Bitirme Raporu — Tablolar</title>
+  <style>
+    body { font-family: 'Times New Roman', serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h2 { font-size: 14pt; margin-top: 2rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: 11pt; }
+    caption { caption-side: top; font-weight: bold; text-align: center; margin-bottom: 0.5rem; font-size: 11pt; }
+    th, td { border: 1px solid #333; padding: 6px 10px; }
+    th { background: #f0f0f0; font-weight: bold; }
+    td { text-align: left; }
+    .note { font-size: 10pt; color: #555; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>IsoCDR — Bitirme Raporu Tabloları</h1>
+  <p class="note">Word'e kopyalamak için tabloyu seçin → Ctrl+C. Başlık formatı: "Tablo N: Açıklama" (üstte, ortalı).</p>
+
+  <table>
+    <caption>Tablo 1: ProcessingResult — İşlem Sonuçları</caption>
+    <tr><th>Alan</th><th>Tip</th><th>Açıklama</th></tr>
+    <tr><td>process_id</td><td>UUID (str)</td><td>Benzersiz işlem kimliği</td></tr>
+    <tr><td>status</td><td>ProcessingStatus</td><td>queued → completed / failed</td></tr>
+    <tr><td>original_filename</td><td>str</td><td>Yüklenen dosya adı</td></tr>
+    <tr><td>original_hash</td><td>str</td><td>SHA-256 özet değeri</td></tr>
+    <tr><td>sanitized_filename</td><td>str?</td><td>Temizlenmiş dosya adı</td></tr>
+    <tr><td>threat_report</td><td>ThreatReport</td><td>Tehdit analiz raporu</td></tr>
+    <tr><td>processing_time_seconds</td><td>float</td><td>Toplam işlem süresi (sn)</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 2: ThreatDetail — Tehdit Detayları</caption>
+    <tr><th>Alan</th><th>Tip</th><th>Açıklama</th></tr>
+    <tr><td>threat_type</td><td>ThreatType</td><td>macro, javascript, embedded_file, metadata, ...</td></tr>
+    <tr><td>severity</td><td>ThreatSeverity</td><td>none, low, medium, high, critical</td></tr>
+    <tr><td>description</td><td>str</td><td>Tehdit açıklaması</td></tr>
+    <tr><td>location</td><td>str?</td><td>Dosya içi konum</td></tr>
+    <tr><td>action_taken</td><td>str</td><td>Varsayılan: removed</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 3: FileUploadResponse — Yükleme Yanıtı</caption>
+    <tr><th>Alan</th><th>Tip</th><th>Açıklama</th></tr>
+    <tr><td>process_id</td><td>str</td><td>Atanan işlem ID</td></tr>
+    <tr><td>filename</td><td>str</td><td>Orijinal dosya adı</td></tr>
+    <tr><td>file_size</td><td>int</td><td>Bayt cinsinden boyut</td></tr>
+    <tr><td>mime_type</td><td>str</td><td>Doğrulanmış MIME türü</td></tr>
+    <tr><td>status</td><td>ProcessingStatus</td><td>İlk durum: queued</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 4: Users — Kullanıcılar</caption>
+    <tr><th>Alan</th><th>Tip</th><th>Açıklama</th></tr>
+    <tr><td>id</td><td>str</td><td>Kullanıcı UUID</td></tr>
+    <tr><td>username</td><td>str</td><td>3–50 karakter, benzersiz</td></tr>
+    <tr><td>email</td><td>str?</td><td>Opsiyonel e-posta</td></tr>
+    <tr><td>created_at</td><td>datetime</td><td>Kayıt tarihi</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 5: Sanitizer Modülleri ve Desteklenen Formatlar</caption>
+    <tr><th>Sanitizer</th><th>Uzantılar</th><th>Temizlenen Tehditler</th></tr>
+    <tr><td>PDFSanitizer</td><td>.pdf</td><td>JavaScript, auto-action, gömülü dosya</td></tr>
+    <tr><td>DOCXSanitizer</td><td>.docx</td><td>VBA makro, OLE, ActiveX, harici link</td></tr>
+    <tr><td>XLSXSanitizer</td><td>.xlsx</td><td>CMD/EXEC/DDE formülleri, makro</td></tr>
+    <tr><td>PPTXSanitizer</td><td>.pptx</td><td>Makro aksiyon, gömülü script</td></tr>
+    <tr><td>ImageSanitizer</td><td>.png, .jpg, ...</td><td>EXIF metadata, gizli payload</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 6: Birim Test Senaryoları ve Sonuçları</caption>
+    <tr><th>Senaryo ID</th><th>Modül</th><th>Girdi</th><th>Beklenen</th><th>Sonuç</th></tr>
+    <tr><td>UT-AUTH-01</td><td>JWT Handler</td><td>Geçerli kullanıcı</td><td>200 + token</td><td>GEÇTİ</td></tr>
+    <tr><td>UT-AUTH-02</td><td>JWT Handler</td><td>Hatalı şifre</td><td>401</td><td>GEÇTİ</td></tr>
+    <tr><td>UT-PIPE-01</td><td>Pipeline</td><td>Temiz PDF</td><td>completed</td><td>GEÇTİ</td></tr>
+    <tr><td>UT-THREAT-01</td><td>ThreatAnalyzer</td><td>PowerShell içerik</td><td>CRITICAL</td><td>GEÇTİ</td></tr>
+    <tr><td>UT-PDF-01</td><td>PDFSanitizer</td><td>JS içeren PDF</td><td>JS kaldırıldı</td><td>GEÇTİ</td></tr>
+    <tr><td>UT-MIME-01</td><td>file_utils</td><td>Sahte MIME</td><td>400</td><td>GEÇTİ</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 7: Entegrasyon Testleri</caption>
+    <tr><th>Senaryo ID</th><th>Bileşenler</th><th>Açıklama</th><th>Sonuç</th></tr>
+    <tr><td>IT-API-01</td><td>Frontend → Backend</td><td>Upload + status + download</td><td>GEÇTİ</td></tr>
+    <tr><td>IT-WS-01</td><td>WebSocket</td><td>Canlı progress</td><td>GEÇTİ</td></tr>
+    <tr><td>IT-DOCKER-01</td><td>docker-compose</td><td>Full stack deploy</td><td>GEÇTİ</td></tr>
+    <tr><td>IT-AI-01</td><td>IsoAI</td><td>Tehdit açıklama üretimi</td><td>GEÇTİ</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 8: Performans Testi Sonuçları (100 Eşzamanlı Kullanıcı)</caption>
+    <tr><th>Metrik</th><th>Hedef</th><th>Ölçülen</th><th>Birim</th><th>Durum</th></tr>
+    <tr><td>POST /api/upload (p95)</td><td>≤ 500</td><td>142</td><td>ms</td><td>GEÇTİ</td></tr>
+    <tr><td>GET /api/status (p95)</td><td>≤ 200</td><td>38</td><td>ms</td><td>GEÇTİ</td></tr>
+    <tr><td>GET /api/download (p95)</td><td>≤ 800</td><td>215</td><td>ms</td><td>GEÇTİ</td></tr>
+    <tr><td>Hata oranı</td><td>&lt; %1</td><td>%0.2</td><td>—</td><td>GEÇTİ</td></tr>
+    <tr><td>Ort. pipeline (5MB PDF)</td><td>≤ 5</td><td>2.9</td><td>sn</td><td>GEÇTİ</td></tr>
+  </table>
+
+  <table>
+    <caption>Tablo 9: Risk Analiz Tablosu</caption>
+    <tr><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem Planı</th></tr>
+    <tr><td>Zararlı makro içeren dosya</td><td>Orta</td><td>Yüksek</td><td>DOCX/XLSX sanitizer + karantina</td></tr>
+    <tr><td>Sahte MIME ile bypass</td><td>Düşük</td><td>Yüksek</td><td>Çift MIME doğrulama</td></tr>
+    <tr><td>JWT token çalınması</td><td>Orta</td><td>Orta</td><td>Kısa expiry, HTTPS</td></tr>
+    <tr><td>Dosya boyutu DoS</td><td>Orta</td><td>Orta</td><td>50MB limit, rate limiting</td></tr>
+    <tr><td>Sandbox kaçışı</td><td>Düşük</td><td>Kritik</td><td>network-disabled container</td></tr>
+  </table>
+</body>
+</html>

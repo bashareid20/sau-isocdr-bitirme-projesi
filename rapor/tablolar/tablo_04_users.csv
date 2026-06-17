@@ -1,0 +1,6 @@
+﻿Alan,Tip,Açıklama
+id,str,Kullanıcı UUID
+username,str,3–50 karakter
+email,str?,Opsiyonel e-posta
+password_hash,str,bcrypt hash (sunucu)
+created_at,datetime,Kayıt tarihi

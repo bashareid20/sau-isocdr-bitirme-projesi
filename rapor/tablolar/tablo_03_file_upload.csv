@@ -1,0 +1,7 @@
+﻿Alan,Tip,Açıklama
+process_id,str,Atanan işlem ID
+filename,str,Orijinal dosya adı
+file_size,int,Yüklenen boyut
+mime_type,str,Doğrulanmış MIME
+status,ProcessingStatus,İlk durum: queued
+uploaded_at,datetime,Yükleme zamanı

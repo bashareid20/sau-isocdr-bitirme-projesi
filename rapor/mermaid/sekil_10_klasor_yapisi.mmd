@@ -1,0 +1,24 @@
+%% Şekil 10 — Proje Klasör Yapısı (tree)
+flowchart TD
+    ROOT[isocdr/]
+    ROOT --> BE[backend/]
+    ROOT --> FE[frontend/]
+    ROOT --> DC[docker-compose.yml]
+
+    BE --> APP[app/]
+    APP --> MAIN[main.py]
+    APP --> AUTH[auth/]
+    APP --> API[api/routes.py]
+    APP --> ENG[engine/]
+    ENG --> PIPE[pipeline.py]
+    ENG --> THR[threat_analyzer.py]
+    ENG --> SAN[sanitizers/]
+    SAN --> PDF[pdf_sanitizer.py]
+    SAN --> DOC[docx_sanitizer.py]
+    SAN --> XLS[xlsx_sanitizer.py]
+
+    FE --> SRC[src/]
+    SRC --> COMP[components/]
+    COMP --> UPL[Upload.jsx]
+    COMP --> DASH[Dashboard.jsx]
+    COMP --> HIST[History.jsx]

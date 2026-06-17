@@ -1,0 +1,7 @@
+﻿Senaryo ID,Bileşenler,Açıklama,Sonuç
+IT-API-01,Frontend → Backend,Upload + status + download,GEÇTİ
+IT-WS-01,WebSocket,Canlı progress güncellemesi,GEÇTİ
+IT-DOCKER-01,docker-compose,Full stack ayağa kalkma,GEÇTİ
+IT-CORS-01,CORS,5173 origin izni,GEÇTİ
+IT-AI-01,IsoAI + Gemini/Groq,Tehdit açıklama üretimi,GEÇTİ
+IT-VOL-01,Volume,quarantine/output persist,GEÇTİ

@@ -1,0 +1,26 @@
+%% Şekil 3 — Dosya Sanitizasyon Uçtan Uca İş Akışı (Sequence)
+sequenceDiagram
+    autonumber
+    actor K as Kullanıcı
+    participant F as Frontend
+    participant API as FastAPI Backend
+    participant P as CDR Pipeline
+    participant T as ThreatAnalyzer
+    participant S as Sanitizer
+
+    K->>F: Dosya sürükle-bırak
+    F->>API: POST /api/upload (multipart)
+    API->>API: MIME & uzantı doğrula
+    API->>API: Karantinaya yaz (quarantine/)
+    API-->>F: process_id + queued
+    API->>P: process_file (background)
+    P->>T: analyze(input_path)
+    T-->>P: pre_threats[]
+    P->>S: sanitize(input, output)
+    S-->>P: ThreatReport
+    P->>P: risk_score hesapla
+    P-->>API: ProcessingResult (completed)
+    F->>API: WS /api/ws/{id}
+    API-->>F: progress güncellemeleri
+    F->>API: GET /api/download/{id}
+    API-->>K: sanitized dosya

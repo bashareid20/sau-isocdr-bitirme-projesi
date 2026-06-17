@@ -1,0 +1,17 @@
+%% Şekil 7 — Dosya Yükleme ve İşleme Sıralama Diyagramı
+sequenceDiagram
+    participant F as Frontend
+    participant API as routes.py
+    participant BT as BackgroundTasks
+    participant P as Pipeline
+    participant Q as quarantine/
+
+    F->>API: POST /upload (file)
+    API->>API: validate extension & MIME
+    API->>API: size check (max 50MB)
+    API->>Q: write_bytes(content)
+    API->>BT: add_task(process_file)
+    API-->>F: FileUploadResponse (queued)
+    BT->>P: process_file(id, path)
+    Note over P: Stage 1→2→3 CDR
+    P-->>API: ProcessingResult

@@ -1,0 +1,38 @@
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.env
+.env.*
+!.env.example
+
+# Local DB / secrets
+*.db
+*.sqlite3
+
+# Runtime dirs (generated on server)
+backend/quarantine/
+backend/output/
+backend/logs/
+
+# --- Node (frontend) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

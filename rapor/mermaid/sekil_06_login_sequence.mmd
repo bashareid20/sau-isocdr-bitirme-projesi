@@ -1,0 +1,17 @@
+%% Şekil 6 — Kullanıcı Giriş ve Token Alma
+sequenceDiagram
+    actor U as Kullanıcı
+    participant F as Frontend
+    participant A as /auth/login
+    participant J as jwt_handler
+
+    U->>F: username + password
+    F->>A: POST UserLogin
+    A->>J: authenticate_user()
+    alt geçerli kimlik
+        J->>J: create_token(HS256)
+        A-->>F: access_token + expires_in
+        F->>F: localStorage / state
+    else geçersiz
+        A-->>F: 401 Unauthorized
+    end

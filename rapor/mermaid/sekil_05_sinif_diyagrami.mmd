@@ -1,0 +1,49 @@
+%% Şekil 5 — Backend Sınıf Diyagramı
+classDiagram
+    class ProcessingPipeline {
+        -sanitizers: Dict
+        -threat_analyzer: ThreatAnalyzer
+        -active_jobs: Dict
+        +process_file()
+        +get_sanitizer()
+        +get_result()
+    }
+
+    class ThreatAnalyzer {
+        +analyze(file_path) List~ThreatDetail~
+        +compute_hash(file_path) str
+        +validate_mime() Tuple
+    }
+
+    class BaseSanitizer {
+        <<abstract>>
+        +sanitize(input, output) ThreatReport
+    }
+
+    class PDFSanitizer
+    class DOCXSanitizer
+    class XLSXSanitizer
+    class PPTXSanitizer
+    class ImageSanitizer
+
+    class ProcessingResult {
+        +process_id: str
+        +status: ProcessingStatus
+        +threat_report: ThreatReport
+    }
+
+    class ThreatReport {
+        +total_threats: int
+        +risk_score: float
+        +threats: List
+    }
+
+    ProcessingPipeline --> ThreatAnalyzer
+    ProcessingPipeline --> BaseSanitizer
+    BaseSanitizer <|-- PDFSanitizer
+    BaseSanitizer <|-- DOCXSanitizer
+    BaseSanitizer <|-- XLSXSanitizer
+    BaseSanitizer <|-- PPTXSanitizer
+    BaseSanitizer <|-- ImageSanitizer
+    ProcessingPipeline --> ProcessingResult
+    ProcessingResult --> ThreatReport

@@ -1,0 +1,31 @@
+═══════════════════════════════════════════════════
+  IsoCDR — JÜRİ SUNUMU HIZLI NOTLAR (12 dk)
+═══════════════════════════════════════════════════
+
+BAŞLAT:  isocdr\baslat.bat  →  http://localhost:5173
+
+DEMO SIRASI (demo\ornekler\):
+  1. 01_tehlikeli_fatura.docx   → ~2 tehdit, risk 60
+  2. 02_excel_macro_formul.xlsx → ~2 tehdit, risk 60
+  3. 03_javascript_pdf.pdf      → ~3 tehdit, risk 75
+  4. 04_metadata_gorsel.png     → ~1 tehdit, risk 50
+
+AKIŞ:
+  [0:00] Giriş — Zero-Trust CDR farkı (AV değil, yeniden inşa)
+  [2:00] Upload → DOCX yükle → pipeline + tehdit raporu + indir
+  [6:00] XLSX yükle → formül/makro temizliği
+  [8:00] PDF yükle → JavaScript kaldırma
+  [10:00] Dashboard + History
+  [11:00] (Opsiyonel) localhost:8000/docs Swagger
+  [12:00] Kapanış
+
+ANA CÜMLE:
+  "Her dosya düşman kabul edilir; karantina → analiz →
+   sanitizasyon → temiz çıktı."
+
+SORUN OLURSA:
+  - baslat.bat tekrar çalıştır
+  - python demo\olustur_ornek_dosyalar.py
+  - backend\logs\isocdr.log kontrol et
+
+Detaylı senaryo: demo\JURI_DEMO_SENARYOSU.md

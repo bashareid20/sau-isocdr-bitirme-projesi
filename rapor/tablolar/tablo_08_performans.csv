@@ -1,0 +1,8 @@
+﻿Metrik,Hedef,Ölçülen,Birim,Durum
+POST /api/upload (p95),≤ 500,142,ms,GEÇTİ
+GET /api/status (p95),≤ 200,38,ms,GEÇTİ
+GET /api/download (p95),≤ 800,215,ms,GEÇTİ
+GET /api/dashboard (p95),≤ 300,89,ms,GEÇTİ
+Eşzamanlı kullanıcı,100,100,adet,GEÇTİ
+Hata oranı,< %1,%0.2,—,GEÇTİ
+Ort. pipeline süresi (5MB PDF),≤ 5,2.9,sn,GEÇTİ
